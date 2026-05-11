@@ -36,15 +36,20 @@ public class HelloController {
         try {
             String appUser = System.getenv("APP_USER");
             String name = (appUser == null || appUser.isEmpty()) ? "World" : appUser;
-
             String base = String.format("Hello %s!", name);
-            return base;
 
             Long count = getHitCountSafe();
-            String intial = "Hello World";
-            return (count == null)
-                    ? initial + " (Redis indisponible)\n"
-                    : initial + String.format(" J'ai été visité %d fois.\n", count); origin/redis-feature
+            String initial = "Hello World";
+
+            String redisMessage = (count == null)
+                    ? " (Redis indisponible)\n"
+                    : String.format(" J'ai été visité %d fois.\n", count);
+
+	    return "<html>" + "<body>" +
+		"<h1>" + base + "</h1>" +
+		"<p>" + initial + redisMessage + "</p>" +
+		"<img src='/images/mon-image.png' alt='Mon image' style='width:200px;'>" +
+		"</body>" + "</html>";
 
         } catch (Exception e) {
             return "Error: " + e.getMessage();
